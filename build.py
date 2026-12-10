@@ -82,7 +82,7 @@ PAGES = {
     "Η ταινία μου «11 μ.μ.» τον Απρίλιο του 2021, με πρωταγωνιστές την Αθήνα, τους άδειους δρόμους της και τους κλειστούς χώρους πολιτισμού, κατά τη διάρκεια της δεύτερης καραντίνας, είχε πολύ σημαντική απήχηση εντός Ελλάδας και έχει ξεκινήσει ήδη το ταξίδι της σε φεστιβάλ.")
     + '<blockquote class="endq">«Η αφετηρία και η βάση του θεάτρου, όπως και κάθε μορφής τέχνης, είναι η ποίηση και η μαγεία»<cite>Κάρολος Κουν</cite></blockquote>'),
   "theatre": dict(title="Θέατρο", img="theatre", q="«Η αφετηρία και η βάση του θεάτρου, όπως και κάθε μορφής τέχνης, είναι η ποίηση και η μαγεία»", qa="Κάρολος Κουν",
-   body='<h2 class="sub">Σημαντικές παραστάσεις</h2>' + ul([
+   body='AGON_FEATURE<h2 class="sub">Σημαντικές παραστάσεις</h2>' + ul([
     "<b>«Τρεις Αδελφές»</b> του Αντόν Τσέχωφ<span>Θέατρο Τέχνης, 2008 · Σκηνοθεσία Μαριάννα Κάλμπαρη</span>",
     "<b>«Love, Love, Love»</b> του Μάικ Μπάρτλετ<span>Θέατρο Τέχνης, 2012 · Σκηνοθεσία Μαριάννα Κάλμπαρη</span>",
     "<b>«Τα Κόκκινα Φανάρια»</b> του Αλέκου Γαλανού (διασκευή Νίκου Μαστοράκη)<span>Δημοτικό Θέατρο Πειραιά, 2014 · Σκηνοθεσία Νίκος Μαστοράκης</span>",
@@ -142,7 +142,7 @@ PAGES = {
     "In my own post production studio <a href=\"https://dacos.gr\">DACOS</a> I have created hundreds of multimedia productions, video art and promotional videos and audios.")
     + '<blockquote class="endq">«The starting point and basis of theatre, as in every art form, is poetry and magic.»<cite>Karolos Koun</cite></blockquote>'),
   "theatre": dict(title="Theatre", img="theatre", q="«The starting point and basis of theatre, as in every art form, is poetry and magic.»", qa="Karolos Koun",
-   body='<h2 class="sub">Notable theatre work</h2>' + ul([
+   body='AGON_FEATURE<h2 class="sub">Notable theatre work</h2>' + ul([
     "<b>Anton Chekhov’s “Three Sisters”</b><span>Greek Art Theatre, Athens · Director Marianna Calbari</span>",
     "<b>Mike Bartlett’s “Love Love Love”</b><span>Greek Art Theatre, Athens · Director Marianna Calbari</span>",
     "<b>Alecos Galanos’ “Red Lights”</b> (Nikos Mastorakis’ adaptation)<span>Piraeus Municipal Theatre · Director Nikos Mastorakis</span>",
@@ -206,6 +206,17 @@ CONTACT = {
  "el": dict(title="Επικοινωνία", img="contact", h="Αφήστε το μήνυμά σας"),
  "en": dict(title="Contact", img="contact", h="Leave your message"),
 }
+
+
+AGON = {
+ "el": dict(eb="Νέα παράσταση · 2026", t1="Αγώνας", t2="Λόγων", sub="Από τον Μηχανισμό των Αντικυθήρων στην Τεχνητή Νοημοσύνη", more="Η παράσταση", href="/agonas-logon/"),
+ "en": dict(eb="New performance · 2026", t1="Agon:", t2="A Contest of Logos", sub="From the Antikythera Mechanism to Artificial Intelligence", more="The performance", href="/en/agon/"),
+}
+def agon_feature(lang, cls):
+    a = AGON[lang]
+    return (f'<a class="agon-feature {cls}" href="{a["href"]}"><img src="/img/agon/avatar-stage-m.jpg" alt="" loading="lazy">'
+            f'<span class="af-txt"><span class="af-eb">{E(a["eb"])}</span><span class="af-t"><b>{E(a["t1"])}</b> {E(a["t2"])}</span>'
+            f'<span class="af-sub">{E(a["sub"])}</span><span class="af-more">→ {E(a["more"])}</span></span></a>')
 
 # ---------------------------------------------------------------- shell
 def counterpart(lang, key):
@@ -314,6 +325,7 @@ def home(lang):
 <script>
 (function(){{var p=document.querySelector('#showreel .poster');if(!p)return;p.addEventListener('click',function(e){{e.preventDefault();var f=document.createElement('iframe');f.src='https://player.vimeo.com/video/1098971747?h=491d0dc05c&autoplay=1&title=0&byline=0&portrait=0&texttrack=en';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Diamantis Karanastasis showreel';p.parentNode.replaceChild(f,p);}});}})();
 </script>
+<section class="agon-band wrap reveal">{agon_feature(lang, "af-band")}</section>
 <section class="words wrap">
   <figure class="reveal"><img src="/img/words.jpg" alt="" loading="lazy"></figure>
   <div class="reveal">
@@ -349,6 +361,7 @@ def home(lang):
 def inner(lang, key):
     d = PAGES[lang][key]
     body = d["body"]
+    body = body.replace("AGON_FEATURE", agon_feature(lang, "af-card"))
     if "GALLERY_THEATRE" in body:
         g = "".join(f'<figure class="reveal"><img src="/img/{i}.jpg" alt="{E(c)}" loading="lazy"><figcaption>{E(c)}</figcaption></figure>' for i, c in GALLERY_THEATRE[lang])
         body = body.replace("GALLERY_THEATRE", f'<div class="gallery">{g}</div>')
