@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Αγώνας Λόγων — Διαμαντής Καραναστάσης</title>
 <meta name="description" content="Μια ζωντανή συνάντηση του ανθρώπου-δημιουργού με το δημιούργημά του. Θέατρο, πρωτότυπη μουσική και ψηφιακή εγκατάσταση τεχνητής νοημοσύνης.">
+
 <link rel="canonical" href="https://diamantiskaranastasis.com/agonas-logon/">
 <link rel="alternate" hreflang="el" href="https://diamantiskaranastasis.com/agonas-logon/">
 <link rel="alternate" hreflang="en" href="https://diamantiskaranastasis.com/en/agon/">
@@ -143,6 +144,15 @@ html[lang=en] .bleed blockquote::before{content:"“"}
 .lb button:hover{color:var(--rec)}
 .lb-x{top:10px;right:14px}.lb-p{left:8px;top:50%;transform:translateY(-50%)}.lb-n{right:8px;top:50%;transform:translateY(-50%)}
 .lb-c{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+/* video (proposal) */
+.player{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vposter{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;display:block;width:100%}
+.vposter img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .4s}
+.vposter:hover img{opacity:.9}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(68px,8vw,104px);aspect-ratio:1;border-radius:50%;background:var(--rec);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.vplay::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-left:clamp(20px,2.4vw,30px) solid #fff;border-top:clamp(12px,1.5vw,18px) solid transparent;border-bottom:clamp(12px,1.5vw,18px) solid transparent}
+.vnote{margin-top:14px;font-size:13px;letter-spacing:.06em;color:var(--muted)}
 /* cta */
 .cta{text-align:center;border-top:1px solid var(--line)}
 .cta h2{margin-bottom:20px}
@@ -231,6 +241,7 @@ html[lang=en] .bleed blockquote::before{content:"“"}
   <p class="aim reveal">Ο στόχος δεν είναι να αναδειχθεί ένας νικητής ανάμεσα στον άνθρωπο και την τεχνολογία. Είναι να δημιουργηθεί ένας χώρος σκέψης και διαλόγου γύρω από τη θέση του ανθρώπου απέναντι σε αυτό που δημιουργεί, σε μια εποχή όπου τα όρια μεταξύ ανθρωπισμού και μετα-ανθρωπισμού επαναπροσδιορίζονται.</p>
 </section>
 
+
 <section class="wrap" style="padding-top:0">
   <div class="prem">
     <div class="reveal"><p class="label">Πρώτη παρουσίαση</p><p class="mid">Η παράσταση παρουσιάστηκε για πρώτη φορά στο ιστορικό Ζιντζιρλί Τζαμί Σερρών («το τζαμί των αλυσίδων», μνημείο του 16ου αιώνα), στις 27 και 28 Ιουλίου 2026, στο πλαίσιο του θεσμού του Υπουργείου Πολιτισμού «Όλη η Ελλάδα ένας Πολιτισμός», με τη διοικητική και οργανωτική ευθύνη της Εθνικής Λυρικής Σκηνής και με την υποστήριξη της Εφορείας Αρχαιοτήτων Σερρών.</p></div>
@@ -267,6 +278,7 @@ html[lang=en] .bleed blockquote::before{content:"“"}
   <a href="/">→ diamantiskaranastasis.com</a>
 </footer>
 <script>
+document.querySelectorAll('.vposter').forEach(b=>b.onclick=()=>{const f=document.createElement('iframe');f.src=b.dataset.src;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Agon';b.replaceWith(f);});
 document.getElementById('yr').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));

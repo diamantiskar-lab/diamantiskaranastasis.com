@@ -7,6 +7,8 @@ E = html.escape
 MAIL = "info@diamantiskaranastasis.com"
 BASE = "https://diamantiskaranastasis.com"
 URL = {"el": "/agonas-logon/", "en": "/en/agon/"}
+PURL = {"el": "/protasi/agonas-logon/", "en": "/proposal/agon/"}  # κρυφές σελίδες πρότασης (noindex, με βίντεο)
+VIMEO = "https://player.vimeo.com/video/1229819831?h=0fd08766ae&autoplay=1&title=0&byline=0&portrait=0&dnt=1"
 
 T = {
 "el": dict(
@@ -49,6 +51,7 @@ T = {
   credits_h="Συντελεστές",
   credits=[("Σύλληψη, Κείμενο, Σκηνοθεσία & Ερμηνεία","Διαμαντής Καραναστάσης"),("Δραματουργία","Έρι Κύργια, Έλενα Τριανταφυλλοπούλου"),("Πρωτότυπη Μουσική","Σταύρος Γασπαράτος"),("Φωτισμοί","Γιώργος Τέλλος"),("Καλλιτεχνική / Εικαστική Επιμέλεια","Εμίρ Κουστουρίτσα"),("Σκηνικός & Ψηφιακός Χώρος","Χριστίνα Κάλμπαρη"),("AI Models / Ψηφιακή Εγκατάσταση","Νίκος Πάχτας (Digital Innovations)"),("Διεύθυνση Παραγωγής","Θάνος Αγγέλης"),("Παραγωγή","ΜΑΡΟΖΟ ΑΜΚΕ")],
   gallery_h="Φωτογραφίες",
+  prop_tag="Πρόταση φιλοξενίας", video_l="Η παράσταση", video_h="Δείτε ολόκληρη την παράσταση", video_p="Καταγραφή από την πρώτη παρουσίαση στο Ζιντζιρλί Τζαμί Σερρών, Ιούλιος 2026.", play="Αναπαραγωγή βίντεο",
   cta_h="Φιλοξενήστε τον Αγώνα Λόγων",
   cta_p="Για παρουσίαση της παράστασης στον χώρο σας, στην Ελλάδα ή στο εξωτερικό:",
   back="Διαμαντής Καραναστάσης", other_label="EN", lang_name="English",
@@ -99,6 +102,7 @@ T = {
   credits_h="Credits",
   credits=[("Concept, Text, Direction & Performance","Diamantis Karanastasis"),("Dramaturgy","Eri Kyrgia, Elena Triantafyllopoulou"),("Original Music","Stavros Gasparatos"),("Lighting","Giorgos Tellos"),("Artistic / Visual Curation","Emir Kusturica"),("Scenic & Digital Environment","Christina Kalbari"),("AI Models / Digital Installation","Nikos Pachtas (Digital Innovations)"),("Production Management","Thanos Angelis"),("Production","MAROZO Non-Profit Company")],
   gallery_h="Photographs",
+  prop_tag="Presentation for venues", video_l="The performance", video_h="Watch the full performance", video_p="Recorded at the premiere, Zinzirli Mosque, Serres, July 2026.", play="Play video",
   cta_h="Host Agon",
   cta_p="To present the performance at your venue, in Greece or abroad:",
   back="Diamantis Karanastasis", other_label="ΕΛ", lang_name="Ελληνικά",
@@ -240,6 +244,15 @@ html[lang=en] .bleed blockquote::before{content:"“"}
 .lb button:hover{color:var(--rec)}
 .lb-x{top:10px;right:14px}.lb-p{left:8px;top:50%;transform:translateY(-50%)}.lb-n{right:8px;top:50%;transform:translateY(-50%)}
 .lb-c{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.2em;color:var(--muted)}
+/* video (proposal) */
+.player{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vposter{position:absolute;inset:0;border:0;padding:0;background:none;cursor:pointer;display:block;width:100%}
+.vposter img{width:100%;height:100%;object-fit:cover;opacity:.7;transition:opacity .4s}
+.vposter:hover img{opacity:.9}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(68px,8vw,104px);aspect-ratio:1;border-radius:50%;background:var(--rec);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.vplay::after{content:"";position:absolute;left:54%;top:50%;transform:translate(-50%,-50%);border-left:clamp(20px,2.4vw,30px) solid #fff;border-top:clamp(12px,1.5vw,18px) solid transparent;border-bottom:clamp(12px,1.5vw,18px) solid transparent}
+.vnote{margin-top:14px;font-size:13px;letter-spacing:.06em;color:var(--muted)}
 /* cta */
 .cta{text-align:center;border-top:1px solid var(--line)}
 .cta h2{margin-bottom:20px}
@@ -260,9 +273,10 @@ html[lang=en] .bleed blockquote::before{content:"“"}
 }
 """
 
-def page(lang):
+def page(lang, prop=False):
     t = T[lang]; o = "en" if lang == "el" else "el"; A = t["alts"]
-    canon = BASE + URL[lang]
+    U = PURL if prop else URL
+    canon = BASE + U[lang]
     facts = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in t["facts"])
     names = "<ul>" + "".join(f"<li>{E(n)}</li>" for n in t["names"]) + "</ul>"
     pairs = "".join(f"<li><span>{E(a)}</span><i aria-hidden=\"true\"></i><span>{E(b)}</span></li>" for a, b in t["pairs"])
@@ -270,6 +284,22 @@ def page(lang):
     credits = "".join(f"<li><span>{E(r)}</span><b>{E(n)}</b></li>" for r, n in t["credits"])
     gal = "".join(f'<button data-full="/img/agon/{g}.jpg" aria-label="{E(t["gallery_h"])} {i+1}"><img src="/img/agon/{g}-m.jpg" width="{SIZES[g][0]}" height="{SIZES[g][1]}" alt="" loading="lazy"></button>' for i, g in enumerate(GALLERY))
     P = lambda xs: "".join(f"<p>{E(x)}</p>" for x in xs)
+    space = f'''<section class="wrap">
+  <p class="label">{E(t['space_h'])}</p>
+  <div class="prose reveal">{P(t['space'])}</div>
+  <ul class="venues reveal">{venues}</ul>
+  <p class="aim reveal">{E(t['aim'])}</p>
+</section>
+'''
+    video = ""
+    if prop:
+        video = f'''<section class="wrap video-sec" id="video">
+  <p class="label">{E(t['video_l'])}</p>
+  <h2>{E(t['video_h'])}</h2>
+  <div class="player reveal"><button class="vposter" data-src="{VIMEO}" aria-label="{E(t['play'])}"><img src="/img/agon/audience.jpg" alt="" loading="lazy"><span class="vplay" aria-hidden="true"></span></button></div>
+  <p class="vnote">{E(t['video_p'])}</p>
+</section>
+{space}'''
     return f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -277,9 +307,10 @@ def page(lang):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(t['doc_title'])}</title>
 <meta name="description" content="{E(t['desc'])}">
+{'<meta name="robots" content="noindex, nofollow">' if prop else ''}
 <link rel="canonical" href="{canon}">
 <link rel="alternate" hreflang="{lang}" href="{canon}">
-<link rel="alternate" hreflang="{o}" href="{BASE}{URL[o]}">
+<link rel="alternate" hreflang="{o}" href="{BASE}{U[o]}">
 <meta property="og:title" content="{E(t['doc_title'])}">
 <meta property="og:description" content="{E(t['desc'])}">
 <meta property="og:image" content="{BASE}/img/agon/og.jpg">
@@ -298,13 +329,13 @@ def page(lang):
 <a class="skip" href="#main">{E(t['skip'])}</a>
 <header class="top">
   <a class="mark" href="{'/' if lang=='el' else '/en/'}"><span>{E(t['back'].split()[0])}</span> <b>{E(t['back'].split()[1])}</b></a>
-  <a class="lang" href="{URL[o]}" hreflang="{o}" lang="{o}" title="{E(t['lang_name'])}">{t['other_label']}</a>
+  <a class="lang" href="{U[o]}" hreflang="{o}" lang="{o}" title="{E(t['lang_name'])}">{t['other_label']}</a>
 </header>
 <main id="main">
 <section class="hero" style="padding:0">
   <img src="/img/agon/avatar-stage.jpg" alt="{E(A['stage'])}" fetchpriority="high">
   <div class="hero-txt wrap">
-    <p class="kicker">{E(t['kicker'])}</p>
+    <p class="kicker">{E(t['prop_tag']) + ' · ' if prop else ''}{E(t['kicker'])}</p>
     <h1><b>{E(t['t1'])}</b><span>{E(t['t2'])}</span></h1>
     <p class="sub">{E(t['sub'])}</p>
     <p class="by">{E(t['by'])}</p>
@@ -316,7 +347,7 @@ def page(lang):
   <p class="lede reveal">{E(t['intro'])}</p>
   <dl class="facts reveal">{facts}</dl>
 </section>
-
+{video}
 <section class="bleed">
   <img src="/img/agon/avatar-face.jpg" alt="{E(A['face'])}" loading="lazy">
   <div class="wrap" style="width:100%"><blockquote class="reveal">{t['quote']}<cite>{E(t['quote_by'])}</cite></blockquote></div>
@@ -355,12 +386,7 @@ def page(lang):
 
 <section class="wide" style="padding:0"><img src="/img/agon/audience.jpg" alt="{E(A['audience'])}" loading="lazy"></section>
 
-<section class="wrap">
-  <p class="label">{E(t['space_h'])}</p>
-  <div class="prose reveal">{P(t['space'])}</div>
-  <ul class="venues reveal">{venues}</ul>
-  <p class="aim reveal">{E(t['aim'])}</p>
-</section>
+{'' if prop else space}
 
 <section class="wrap" style="padding-top:0">
   <div class="prem">
@@ -398,6 +424,7 @@ def page(lang):
   <a href="{'/' if lang=='el' else '/en/'}">→ diamantiskaranastasis.com</a>
 </footer>
 <script>
+document.querySelectorAll('.vposter').forEach(b=>b.onclick=()=>{{const f=document.createElement('iframe');f.src=b.dataset.src;f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.title='Agon';b.replaceWith(f);}});
 document.getElementById('yr').textContent=new Date().getFullYear();
 const io=new IntersectionObserver(es=>es.forEach(e=>{{if(e.isIntersecting){{e.target.classList.add('in');io.unobserve(e.target);}}}}),{{rootMargin:'0px 0px -8% 0px'}});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
@@ -416,8 +443,9 @@ lb.addEventListener('touchend',e=>{{if(x0===null)return;const d=e.changedTouches
 </html>
 """
 
-for lang in ("el", "en"):
-    p = os.path.join(OUT, URL[lang].strip("/"), "index.html")
-    os.makedirs(os.path.dirname(p), exist_ok=True)
-    open(p, "w", encoding="utf-8").write(page(lang))
+for prop, U in ((False, URL), (True, PURL)):
+    for lang in ("el", "en"):
+        p = os.path.join(OUT, U[lang].strip("/"), "index.html")
+        os.makedirs(os.path.dirname(p), exist_ok=True)
+        open(p, "w", encoding="utf-8").write(page(lang, prop))
 print("agon built")
