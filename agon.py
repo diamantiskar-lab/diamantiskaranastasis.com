@@ -47,7 +47,7 @@ T = {
   venues=["Μουσεία","Πανεπιστήμια","Γκαλερί","Πολιτιστικά ιδρύματα","Ερευνητικά & εκπαιδευτικά κέντρα","Χώροι σύγχρονης τέχνης & εγκαταστάσεων","Χώροι με ιστορικό, αρχιτεκτονικό ή συμβολικό φορτίο"],
   aim="Ο στόχος δεν είναι να αναδειχθεί ένας νικητής ανάμεσα στον άνθρωπο και την τεχνολογία. Είναι να δημιουργηθεί ένας χώρος σκέψης και διαλόγου γύρω από τη θέση του ανθρώπου απέναντι σε αυτό που δημιουργεί, σε μια εποχή όπου τα όρια μεταξύ ανθρωπισμού και μετα-ανθρωπισμού επαναπροσδιορίζονται.",
   prem_h="Πρώτη παρουσίαση",
-  prem="Η παράσταση παρουσιάστηκε για πρώτη φορά στο ιστορικό Ζιντζιρλί Τζαμί Σερρών («το τζαμί των αλυσίδων», μνημείο του 16ου αιώνα), στις 27 και 28 Ιουλίου 2026, στο πλαίσιο του θεσμού του Υπουργείου Πολιτισμού «Όλη η Ελλάδα ένας Πολιτισμός», με τη διοικητική και οργανωτική ευθύνη της Εθνικής Λυρικής Σκηνής και με την υποστήριξη της Εφορείας Αρχαιοτήτων Σερρών.",
+  prem="Η παράσταση παρουσιάστηκε για πρώτη φορά στο ιστορικό Ζιντζιρλί Τζαμί Σερρών («το τζαμί των αλυσίδων», μνημείο του 16ου αιώνα), στις 27 και 28 Ιουλίου 2026, στο πλαίσιο του θεσμού του Υπουργείου Πολιτισμού «Όλη η Ελλάδα ένας Πολιτισμός», με τη διοικητική και οργανωτική ευθύνη της Εθνικής Λυρικής Σκηνής.",
   credits_h="Συντελεστές",
   credits=[("Σύλληψη, Κείμενο, Σκηνοθεσία & Ερμηνεία","Διαμαντής Καραναστάσης"),("Δραματουργία","Έρι Κύργια, Έλενα Τριανταφυλλοπούλου"),("Πρωτότυπη Μουσική","Σταύρος Γασπαράτος"),("Φωτισμοί","Γιώργος Τέλλος"),("Καλλιτεχνική / Εικαστική Επιμέλεια","Εμίρ Κουστουρίτσα"),("Σκηνικός & Ψηφιακός Χώρος","Χριστίνα Κάλμπαρη"),("AI Models / Ψηφιακή Εγκατάσταση","Νίκος Πάχτας (Digital Innovations)"),("Διεύθυνση Παραγωγής","Θάνος Αγγέλης"),("Παραγωγή","ΜΑΡΟΖΟ ΑΜΚΕ")],
   gallery_h="Φωτογραφίες",
@@ -98,7 +98,7 @@ T = {
   venues=["Museums","Universities","Galleries","Cultural institutions","Research & educational centres","Contemporary art & installation spaces","Venues of historical, architectural or symbolic resonance"],
   aim="The work does not seek to declare a winner between humanity and technology. Its purpose is to create a space for thought and dialogue around the human position in relation to what we create, at a moment when the boundaries between humanism and posthumanism are being redefined.",
   prem_h="Premiere",
-  prem="The performance was first presented at the historic Zinzirli Mosque in Serres, Greece (“the mosque of chains”, a 16th-century monument), on 27 and 28 July 2026, as part of the Hellenic Ministry of Culture’s “All of Greece, One Culture” programme, under the administrative and organisational responsibility of the Greek National Opera, with the support of the Ephorate of Antiquities of Serres.",
+  prem="The performance was first presented at the historic Zinzirli Mosque in Serres, Greece (“the mosque of chains”, a 16th-century monument), on 27 and 28 July 2026, as part of the Hellenic Ministry of Culture’s “All of Greece, One Culture” programme, under the administrative and organisational responsibility of the Greek National Opera.",
   credits_h="Credits",
   credits=[("Concept, Text, Direction & Performance","Diamantis Karanastasis"),("Dramaturgy","Eri Kyrgia, Elena Triantafyllopoulou"),("Original Music","Stavros Gasparatos"),("Lighting","Giorgos Tellos"),("Artistic / Visual Curation","Emir Kusturica"),("Scenic & Digital Environment","Christina Kalbari"),("AI Models / Digital Installation","Nikos Pachtas (Digital Innovations)"),("Production Management","Thanos Angelis"),("Production","MAROZO Non-Profit Company")],
   gallery_h="Photographs",
@@ -276,6 +276,7 @@ html[lang=en] .bleed blockquote::before{content:"“"}
 def page(lang, prop=False):
     t = T[lang]; o = "en" if lang == "el" else "el"; A = t["alts"]
     U = PURL if prop else URL
+    M = "diamantis@diamantiskaranastasis.com" if prop else MAIL
     canon = BASE + U[lang]
     facts = "".join(f"<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>" for k, v in t["facts"])
     names = "<ul>" + "".join(f"<li>{E(n)}</li>" for n in t["names"]) + "</ul>"
@@ -416,7 +417,7 @@ def page(lang, prop=False):
   <p class="label" style="justify-content:center">{E(t['title'])}</p>
   <h2>{E(t['cta_h'])}</h2>
   <p>{E(t['cta_p'])}</p>
-  <a class="bigmail" href="mailto:{MAIL}?subject={E(t['title'])}">{MAIL}</a>
+  <a class="bigmail" href="mailto:{M}?subject={E(t['title'])}">{M}</a>
 </section>
 </main>
 <footer class="foot">
